@@ -49,14 +49,14 @@ RECORD_TOPICS = {
 
 # Which topic cards are active (full opacity) per mode
 TOPIC_MODES = {
-    'Velodyne':  ['static', 'slam'],
+    'LiDAR':     ['static', 'slam'],
     'IMU':       ['slam'],
     'Encoder':   ['static', 'slam'],
 }
 
 # (ok_min_hz, warn_min_hz) — below warn = red, between = yellow, above ok = green
 THRESHOLDS = {
-    'Velodyne':  (8,   1),
+    'LiDAR':     (8,   1),
     'IMU':       (100, 20),
     'Encoder':   (150, 50),
 }
@@ -554,7 +554,7 @@ def status():
     # app.py opening its own multi-MB PointCloud2 subscriber. None = unknown
     # → frontend renders the card as dead, matching real "no data" behavior.
     bridge = ros_coord.get_status() if ros_coord is not None else {}
-    hz['Velodyne'] = bridge.get('lidar_raw_hz') if bridge else None
+    hz['LiDAR'] = bridge.get('lidar_raw_hz') if bridge else None
     return jsonify({
         'hz':            hz,
         'encoder_angle': angle_mon.get(),

@@ -418,9 +418,9 @@
   function toggleTheme() {
     const next = !document.documentElement.classList.contains('light');
     applyTheme(next);
-    localStorage.setItem('lumirion-theme', next ? 'light' : 'dark');
+    localStorage.setItem('pandarmapper-theme', next ? 'light' : 'dark');
   }
-  applyTheme(localStorage.getItem('lumirion-theme') !== 'dark');
+  applyTheme(localStorage.getItem('pandarmapper-theme') !== 'dark');
 
   // ── Init ─────────────────────────────────────────────────────────────────
   load();

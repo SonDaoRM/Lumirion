@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Lumirion</title>
+  <title>PandarMapper</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -443,7 +443,7 @@
 
   <!-- Header -->
   <div class="header">
-    <span class="header-title">&#9632; Lumirion</span>
+    <span class="header-title">&#9632; PandarMapper</span>
     <div class="header-right">
       <button class="btn-theme" id="btn-theme" onclick="toggleTheme()">☀</button>
       <a href="/bags" class="nav-link">BAGS</a>
@@ -561,7 +561,7 @@
   <div class="sd-overlay" id="sd-overlay">
     <div class="sd-box">
       <div class="sd-title">&#9888; SHUTDOWN</div>
-      <div class="sd-msg">Power off Lumirion?<br>Unsaved recordings will be stopped.</div>
+      <div class="sd-msg">Power off PandarMapper?<br>Unsaved recordings will be stopped.</div>
       <div class="sd-btns">
         <button class="sd-cancel" onclick="document.getElementById('sd-overlay').classList.remove('show')">Cancel</button>
         <button class="sd-confirm" onclick="confirmShutdown()">POWER OFF</button>
@@ -594,7 +594,7 @@
 
 <script>
   const THRESHOLDS = {{ thresholds | tojson }};
-  const TOPIC_ORDER = ['Velodyne', 'Encoder'];
+  const TOPIC_ORDER = ['LiDAR', 'Encoder'];
 
   function hzClass(name, hz) {
     if (hz === null) return '';
@@ -867,9 +867,9 @@
   function toggleTheme() {
     const next = !document.documentElement.classList.contains('light');
     applyTheme(next);
-    localStorage.setItem('lumirion-theme', next ? 'light' : 'dark');
+    localStorage.setItem('pandarmapper-theme', next ? 'light' : 'dark');
   }
-  applyTheme(localStorage.getItem('lumirion-theme') !== 'dark');
+  applyTheme(localStorage.getItem('pandarmapper-theme') !== 'dark');
 
   function tick() { document.getElementById('hdr-time').textContent = new Date().toLocaleTimeString('en-GB'); }
   setInterval(tick, 1000); tick();
