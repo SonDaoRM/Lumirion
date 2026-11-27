@@ -34,9 +34,9 @@ per the instructions here, it is not vendored into this repo.
   and comment out the `wheeltec_n100_imu` `Node(...)` block in
   `ros2_ws/src/hmi_bridge/launch/slam_sensors.launch.py` unless you need it.
 
-## Motor/encoder firmware (own repo, not vendored)
+## Motor/encoder firmware (in this repo)
 
-- Teensy 4.0 firmware — `<TEENSY_FIRMWARE_REPO_URL>` (fill in the actual link).
+- Teensy 4.0 firmware — [`firmware/teensy-foc/`](../firmware/teensy-foc/README.md).
   Talks to `encoder_bridge` over serial (`/dev/teensy_encoder`, stable name
   via `system/udev/99-teensy-encoder.rules`).
 

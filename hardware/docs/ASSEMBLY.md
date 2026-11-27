@@ -3,7 +3,7 @@
 **The build video is the assembly guide.** Every step is shown on camera, so this page only lists
 the stages and the checks worth doing before power goes on.
 
-Build video: _(TODO: paste YouTube link)_
+Build video: [Subterranean Systems on YouTube](https://youtube.com/@subterraneansystems)
 
 New here? Read [BUILD_GUIDE.md](BUILD_GUIDE.md) first for what the scanner is and how it works.
 
@@ -35,7 +35,3 @@ Connector-by-connector detail is in [WIRING.md](WIRING.md).
 
 Then install the software:
 [install guide](../../docs/INSTALL.md).
-
-## Photos
-
-Drop build photos in [images/](images/) and reference them here.

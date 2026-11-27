@@ -8,7 +8,7 @@ them into a full-sphere point cloud of the space around it. You control it from 
 over Wi-Fi.
 
 This repository holds the whole project: the printed parts, the motor controller PCB, the parts
-list, the build guide, and the software that runs on the Pi.
+list, the build guide, the Teensy firmware, and the software that runs on the Pi.
 
 ![CAD render of the scanner](hardware/docs/images/cad-scanner-front.png)
 
@@ -19,9 +19,11 @@ list, the build guide, and the software that runs on the Pi.
 | Print the parts | [CAD](hardware/cad/README.md) |
 | Order the PCB | [TeensyFOC carrier](hardware/electronics/teensy-foc/README.md) |
 | Wire it | [Wiring and pinouts](hardware/docs/WIRING.md) |
+| Flash the Teensy | [Firmware](firmware/teensy-foc/README.md) |
 | Install the software | [Install guide](docs/INSTALL.md) |
 
-**Build video:** _(TODO: paste YouTube link)_ — every assembly step is shown on camera.
+**Build video:** every assembly step is shown on camera on the
+[Subterranean Systems YouTube channel](https://youtube.com/@subterraneansystems).
 
 ---
 
@@ -65,9 +67,11 @@ the rotating joint. Only the base plate is fixed to the tripod.
   through a thrust bearing, so the motor turns the head directly with no gearing. PETG, 15%
   infill. Files and interface dimensions: [hardware/cad/](hardware/cad/README.md).
 - **Motor control.** A Teensy 4.0 drives the gimbal motor through a SimpleFOC Mini (three PWM
-  lines plus enable) and reads the motor's magnetic encoder over I2C. The TeensyFOC carrier is a
-  two-layer, through-hole board that gives each of those links a keyed connector:
-  [hardware/electronics/teensy-foc/](hardware/electronics/teensy-foc/README.md).
+  lines plus enable) and reads the motor's AS5600 magnetic encoder over I2C. The TeensyFOC carrier
+  is a two-layer, through-hole board that gives each of those links a keyed connector:
+  [hardware/electronics/teensy-foc/](hardware/electronics/teensy-foc/README.md). The firmware
+  runs closed-loop velocity control with SimpleFOC and sends the head angle to the Pi 200 times a
+  second: [firmware/teensy-foc/](firmware/teensy-foc/README.md).
 - **Power.** Battery → switch → 2.5 A fuse → 12 V rail for the lidar and motor driver, with a
   12 V → 5 V converter for the Pi: [hardware/docs/WIRING.md](hardware/docs/WIRING.md).
 
@@ -81,8 +85,8 @@ the rotating joint. Only the base plate is fixed to the tripod.
                                │ /velodyne_points, frame `velodyne`
    Teensy 4.0 ──serial──┐      │
    (motor + encoder,    │      │
-    firmware is its own │      │
-    repo — see below)   ▼      ▼
+    firmware/ in this   │      │
+    repo)               ▼      ▼
                     ┌─────────────────────┐
                     │  ros2_ws/src/        │
                     │  encoder_bridge      │  encoder_node, point_cloud_reconstructor
@@ -156,6 +160,9 @@ Lumirion/
 │   └── electronics/
 │       └── teensy-foc/          KiCad project, gerbers, BOM, STEP
 │
+├── firmware/
+│   └── teensy-foc/              Teensy 4.0 motor and encoder firmware (PlatformIO)
+│
 ├── ros2_ws/
 │   ├── src/
 │   │   ├── hmi_bridge/          ROS2 pkg: sensor launch orchestration, rosbag2 recorder
@@ -186,10 +193,11 @@ Lumirion/
 3. **Print** the head top, head bottom and base from [hardware/cad/stl/](hardware/cad/stl/).
 4. **Assemble and wire** it, following the build video, [ASSEMBLY.md](hardware/docs/ASSEMBLY.md)
    and [WIRING.md](hardware/docs/WIRING.md).
-5. **Install the software** on the Pi with [docs/INSTALL.md](docs/INSTALL.md). A few files still
+5. **Flash the Teensy** with the firmware in [firmware/teensy-foc/](firmware/teensy-foc/README.md).
+6. **Install the software** on the Pi with [docs/INSTALL.md](docs/INSTALL.md). A few files still
    carry the original rig's `/home/cave/...` paths; the portability note in
    [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) lists them.
-6. **Scan.** Open `http://<pi-address>:3000`, start the motor, record, then run the deskew tool
+7. **Scan.** Open `http://<pi-address>:3000`, start the motor, record, then run the deskew tool
    on the saved bag.
 
 ## What's *not* in this repo
@@ -197,7 +205,6 @@ Lumirion/
 - **Third-party drivers** (Hesai lidar driver + SDK; the IMU driver, optional
   and not needed for static-TLS scanning) — linked, not vendored. See
   `docs/DEPENDENCIES.md` for exact pinned commits.
-- **Teensy firmware** — separate public repo: `<TEENSY_FIRMWARE_REPO_URL>`
 - **ROS2 / Ubuntu itself** — installed per upstream instructions, see `docs/DEPENDENCIES.md`.
 - **Recorded bag data** — that's the rig's output, not the software.
 - **Vendor CAD models** (lidar, Pi, motor) — only the printed parts are published.

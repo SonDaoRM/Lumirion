@@ -7,13 +7,14 @@ gimbal motor + encoder) to capture full-sphere 3D scans from a tripod.
 ![CAD render of the scanner](docs/images/cad-scanner-front.png)
 
 > **Software is in the same repo:** see the [top-level README](../README.md) —
-> ROS2 workspace, web dashboard and deskew tooling.
+> ROS2 workspace, web dashboard, deskew tooling and the Teensy firmware.
 > This folder is CAD, PCBs, the BOM, and the build guide.
 
 **Start here:** [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) ([PDF](docs/Lumirion_Build_Guide.pdf)) —
 what the scanner is, how it works, and what goes into it.
 
-**Build video:** _(TODO: paste YouTube link)_ — every assembly step is shown on camera.
+**Build video:** every assembly step is shown on camera on the
+[Subterranean Systems YouTube channel](https://youtube.com/@subterraneansystems).
 
 ---
 
@@ -36,7 +37,8 @@ what the scanner is, how it works, and what goes into it.
 5. Assemble — follow the build video; [docs/ASSEMBLY.md](docs/ASSEMBLY.md) lists the stages and
    the checks before first power-on.
 6. Wire it — [docs/WIRING.md](docs/WIRING.md).
-7. Flash and configure the software — see the
+7. Flash the Teensy with [the firmware](../firmware/teensy-foc/README.md), then install the
+   software — see the
    [install guide](../docs/INSTALL.md).
 
 ## How it works
@@ -67,7 +69,4 @@ Build one, modify it, share it. In short:
   needs my permission. Ask — I'm not unreasonable.
 - **SA** — if you share a modified design, license it the same way.
 
-Exceptions:
-
-- Third-party component models under [cad/vendor/](cad/vendor/) keep their original licenses.
 - Everything outside this `hardware/` folder (the software) is MIT — see [../LICENSE](../LICENSE).

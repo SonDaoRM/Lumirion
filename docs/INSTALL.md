@@ -16,7 +16,7 @@ sudo apt install -y python3-colcon-common-extensions libpcap-dev
 ```bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws
-git clone <THIS_REPO_URL> pi5-scanner
+git clone https://github.com/tthom289/Lumirion.git pi5-scanner
 # Symlink or copy the ROS2 packages into src/
 ln -s ~/pi5-scanner/ros2_ws/src/hmi_bridge src/hmi_bridge
 ln -s ~/pi5-scanner/ros2_ws/src/encoder_bridge src/encoder_bridge

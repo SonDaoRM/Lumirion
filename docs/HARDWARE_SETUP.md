@@ -4,8 +4,8 @@
 
 - Raspberry Pi 5
 - Hesai Pandar 40P lidar (Ethernet/UDP)
-- Teensy 4.0 — motor controller + rotating-platform encoder (firmware in its
-  own repo, see `docs/DEPENDENCIES.md`)
+- Teensy 4.0 — motor controller + rotating-platform encoder (firmware in
+  `firmware/teensy-foc/`)
 - Rotating platform: 1:1 direct drive, Pandar mounted on the motor shaft
   (no gearbox)
 

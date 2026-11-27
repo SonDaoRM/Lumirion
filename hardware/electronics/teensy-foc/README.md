@@ -18,9 +18,6 @@ Upload [production/TeensyFOC.zip](production/TeensyFOC.zip) to JLCPCB/PCBWay and
 boards** — there are no SMT parts, so skip assembly service. Defaults (2-layer, 1.6 mm, HASL) are
 fine. Then solder the connectors from the table below.
 
-`TeensyFOC_bom.csv` and `TeensyFOC_positions.csv` are included for anyone who wants machine
-placement, but the LCSC part numbers are not filled in.
-
 ## Connectors
 
 Pin order is pin 1 first, from the netlist in [production/netlist.ipc](production/netlist.ipc).
@@ -51,10 +48,6 @@ production/  TeensyFOC.zip (gerbers) + BOM, designators, positions, IPC netlist
 export/      TeensyFOC.step — 3D model for fit checks in CAD
 ```
 
-<!-- TODO: export a schematic PDF and board renders into export/ so the design is readable
-     without KiCad:  File > Plot > PDF  and  View > 3D Viewer > Export current view. -->
-
 ## Firmware
 
-The Teensy firmware is linked from the software docs:
-[docs/DEPENDENCIES.md](../../../docs/DEPENDENCIES.md).
+The Teensy firmware is in this repo: [firmware/teensy-foc/](../../../firmware/teensy-foc/README.md).

@@ -29,8 +29,8 @@ Spade connectors on the battery, switch and fuse runs.
 | Ref | Type | Pin 1 → n | Goes to |
 | --- | --- | --- | --- |
 | J4 | JST-XH 5 | GND, IN1, IN2, IN3, EN | SimpleFOC Mini control header |
-| J5 | JST-XH 4 | 3.3 V, GND, SCL, SDA | Motor encoder (I2C) |
-| J6 | JST-XH 3 | TX1, RX1, GND | Serial1, spare UART link to the Pi |
+| J5 | JST-XH 4 | 3.3 V, GND, SCL, SDA | Motor encoder (AS5600, I2C) |
+| J6 | JST-XH 3 | TX1, RX1, GND | Serial1, optional UART link to the Pi |
 | J8 | JST-XH 2 | VIN, GND | 5 V input to the Teensy |
 
 ## Teensy 4.0 pin use
@@ -51,9 +51,9 @@ Unused pins are broken out on plain 2.54 mm sockets: `J7` (pins 12, 11, 10, 9, 8
 
 ## Teensy ↔ Raspberry Pi
 
-The software's sensor launch file reads the Teensy over **USB serial** through a udev symlink, so
-a USB cable from the Teensy to the Pi is all that is needed. `J6` carries the same data on Serial1
-if you would rather use the Pi's GPIO UART; the encoder bridge takes the port as a parameter.
+The Pi reads the Teensy over **USB serial**, so a USB cable from the Teensy to the Pi is all that
+is needed. The firmware mirrors the same encoder frames on Serial1 (`J6`, 230400 baud) if you would
+rather use the Pi's GPIO UART; the encoder bridge takes the port as a parameter.
 
 ## Motor
 

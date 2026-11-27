@@ -8,7 +8,7 @@ Subterranean Systems · Version 1.0 · November 2026
 
 > **This guide is the overview.** The build video shows every assembly step on camera, so this
 > document stays short: what the scanner is, how it works, what goes into it, and where the files
-> are. Build video: _link coming with the video release._
+> are. Build video: [Subterranean Systems on YouTube](https://youtube.com/@subterraneansystems).
 
 ## 1. What it is
 
@@ -141,6 +141,7 @@ The software is in the same repository as these files:
 [github.com/tthom289/Lumirion](https://github.com/tthom289/Lumirion). Its install guide
 covers everything from a blank Raspberry Pi to a working dashboard.
 
+- **Firmware:** the Teensy code is a PlatformIO project in the `firmware` folder. Flash it once.
 - **Platform:** Ubuntu 24.04 and ROS 2 Jazzy on the Pi 5.
 - **Lidar link:** the Pi's Ethernet port talks to the lidar on its own small network, separate
   from Wi-Fi.
@@ -167,8 +168,9 @@ and are responsible for following the rules that apply where you use it.
 
 - **Everything is in one repository:** [github.com/tthom289/Lumirion](https://github.com/tthom289/Lumirion)
 - **Hardware:** the `hardware` folder holds the CAD, the TeensyFOC board, the BOM and these docs.
-- **Software:** the rest of the repository.
-- **Build video:** _link coming with the video release._
+- **Firmware:** the `firmware` folder holds the Teensy code.
+- **Software:** the rest of the repository runs on the Pi.
+- **Build video:** [Subterranean Systems on YouTube](https://youtube.com/@subterraneansystems)
 
 Hardware files and this guide are licensed
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): build it, change it and

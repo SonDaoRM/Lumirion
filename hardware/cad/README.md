@@ -21,15 +21,11 @@ to. With the scanner standing on its base, the two halves sit side by side.
 | --- | --- |
 | [step/](step/) | Neutral `.step` exports, one per part. Anyone can open these. |
 | [stl/](stl/) | Meshes for slicing, in the same orientation as the CAD model. Orient them in your slicer. |
-| [source/](source/) | Editable native files. Empty for now — the master is the Fusion assembly `Pandar40P_Rotate`. |
-| [drawings/](drawings/) | Dimensioned PDFs for anything machined, drilled, or cut to length. |
-| [vendor/](vendor/) | Third-party models used for fit checks (lidar, Pi, Teensy, motor). Keep original licenses. |
 
 ## Naming
 
-Use `part-name_revA.ext`, lowercase with hyphens, rev letter bumped on any dimensional change.
-Keep the same base name across `step/` and `stl/` so the copies of a part are obviously the same
-part.
+Files are named `part-name_revA.ext`. The rev letter changes on any dimensional change, and a part
+keeps the same base name in `step/` and `stl/`.
 
 ## Print settings
 
