@@ -34,8 +34,9 @@ colcon build
 source install/setup.bash
 ```
 
-If your username/paths differ from `/home/cave/...`, fix the paths listed
-under "Portability note" in `docs/DEPENDENCIES.md` first.
+The steps below assume this layout in your home directory: the repo at
+`~/pi5-scanner`, the workspace at `~/ros2_ws`, and the dashboard linked at `~/hmi`.
+Any username works.
 
 ## 3. Web dashboard
 
@@ -43,14 +44,20 @@ under "Portability note" in `docs/DEPENDENCIES.md` first.
 cd ~
 ln -s ~/pi5-scanner/hmi hmi
 pip3 install -r ~/pi5-scanner/requirements.txt
-mkdir -p ~/rosbags ~/rosbags_trash   # or update BAG_DIR/BAG_TRASH_DIR in hmi/app.py
+mkdir -p ~/rosbags ~/rosbags_trash
 ```
 
 ## 4. System wiring (services, network, udev, sysctl)
 
 ```bash
-# systemd units
-sudo cp ~/pi5-scanner/system/systemd/*.service /etc/systemd/system/
+# systemd units (the sed swaps the original rig's user and home for yours)
+for f in ~/pi5-scanner/system/systemd/*.service; do
+  sed "s|/home/cave|$HOME|g; s|=cave\$|=$USER|" "$f" | sudo tee "/etc/systemd/system/$(basename "$f")" >/dev/null
+done
+
+# boot-time wifi mode selector: set HOME_SSID in it to your own network name first
+sudo install -m 755 ~/pi5-scanner/system/sbin/wifi-mode-selector.sh /usr/local/sbin/
+
 sudo systemctl daemon-reload
 sudo systemctl enable --now hmi.service hmi_bridge.service \
   captive-portal.service wifi-mode-selector.service wifi-regdom.service
@@ -68,7 +75,7 @@ sudo cp ~/pi5-scanner/system/network/dnsmasq-shared.d/captive.conf \
 sudo cp ~/pi5-scanner/system/sysctl.d/*.conf /etc/sysctl.d/
 sudo sysctl --system
 
-# udev rule for stable Teensy device name
+# udev rule: gives the Teensy the stable name /dev/ttyTeensy
 sudo cp ~/pi5-scanner/system/udev/99-teensy-encoder.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```

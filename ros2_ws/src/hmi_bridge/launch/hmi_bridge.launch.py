@@ -1,3 +1,5 @@
+import os
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
@@ -23,7 +25,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'bag_directory',
-            default_value='/home/cave/rosbags',
+            default_value=os.path.expanduser('~/rosbags'),
             description='Directory to store rosbag recordings'
         ),
 

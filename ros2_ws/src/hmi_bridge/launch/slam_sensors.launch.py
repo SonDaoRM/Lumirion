@@ -1,3 +1,5 @@
+import os
+
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -21,7 +23,7 @@ def generate_launch_description():
         # 'velodyne' via the remap in hesai_config/config_pandar40p.yaml.
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                '/home/cave/ros2_ws/hesai_config/hesai_pandar40p.launch.py'
+                os.path.expanduser('~/ros2_ws/hesai_config/hesai_pandar40p.launch.py')
             )
         ),
 

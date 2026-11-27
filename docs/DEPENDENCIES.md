@@ -23,7 +23,8 @@ per the instructions here, it is not vendored into this repo.
   - Clone into `ros2_ws/src/HesaiLidar_ROS_2.0` (with `--recurse-submodules`),
     `colcon build`. The pandar40p correction CSVs it ships are referenced by
     absolute path in `ros2_ws/hesai_config/config_pandar40p.yaml` — update
-    those paths after cloning if your workspace isn't at `/home/cave/ros2_ws`.
+    those paths only if your workspace isn't at `~/ros2_ws`; the launch file
+    handles the home directory for you.
 
 ## IMU driver (optional — own repo, not vendored)
 
@@ -37,7 +38,7 @@ per the instructions here, it is not vendored into this repo.
 ## Motor/encoder firmware (in this repo)
 
 - Teensy 4.0 firmware — [`firmware/teensy-foc/`](../firmware/teensy-foc/README.md).
-  Talks to `encoder_bridge` over serial (`/dev/teensy_encoder`, stable name
+  Talks to `encoder_bridge` over serial (`/dev/ttyTeensy`, stable name
   via `system/udev/99-teensy-encoder.rules`).
 
 ## Python (for `hmi/`)
@@ -50,14 +51,16 @@ numpy==1.26.4
 
 ## Portability note
 
-A handful of files still have `/home/cave/...` absolute paths baked in
-(matches the live rig this was extracted from):
+Nothing needs hand-editing for a different username, as long as you keep the layout
+from `docs/INSTALL.md` (`~/pi5-scanner`, `~/ros2_ws`, `~/hmi`, `~/rosbags`):
 
-- `hmi/app.py` — `BAG_DIR`, `BAG_TRASH_DIR`
-- `hmi/start.sh`
-- `ros2_ws/src/hmi_bridge/launch/hmi_bridge.launch.py` — default bag directory
-- `ros2_ws/src/hmi_bridge/hmi_bridge/hmi_bridge.py` — `bag_directory` param default
-- `ros2_ws/hesai_config/hesai_pandar40p.launch.py`, `04_verify_pandar_ros.sh`
-- `ros2_ws/hesai_config/config_pandar40p.yaml` — SDK correction-file paths
+- Python and launch files resolve paths from your home directory.
+- `ros2_ws/hesai_config/config_pandar40p.yaml` keeps absolute `/home/cave/...` paths, because
+  the Hesai driver needs absolute paths. `hesai_pandar40p.launch.py` swaps in your home
+  directory at launch.
+- The systemd units keep `User=cave` and `/home/cave/...`. The install step rewrites both
+  when it copies them into place.
 
-If your username or workspace location differs, update these before running.
+Two things you do set yourself: the home Wi-Fi name (`HOME_SSID` in
+`system/sbin/wifi-mode-selector.sh`) and the field access point's name and password
+(`docs/HARDWARE_SETUP.md`).

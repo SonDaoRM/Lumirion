@@ -61,8 +61,8 @@ THRESHOLDS = {
     'Encoder':   (150, 50),
 }
 
-BAG_DIR       = '/home/cave/rosbags'
-BAG_TRASH_DIR = '/home/cave/rosbags_trash'  # discarded bags moved here, never rm -rf'd
+BAG_DIR       = os.path.expanduser('~/rosbags')
+BAG_TRASH_DIR = os.path.expanduser('~/rosbags_trash')  # discarded bags moved here, never rm -rf'd
 ROS_SETUP    = '/opt/ros/jazzy/setup.bash'
 WS_SETUP     = os.path.expanduser('~/ros2_ws/install/setup.bash')
 HZ_WINDOW    = 5   # samples for ros2 topic hz rolling window

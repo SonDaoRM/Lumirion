@@ -7,7 +7,7 @@ set -u
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export ROS_DOMAIN_ID=0
 source /opt/ros/jazzy/setup.bash
-source /home/cave/ros2_ws/install/setup.bash
+source "$HOME/ros2_ws/install/setup.bash"
 
 echo "=== 1) Stop hmi_bridge if it's already running the sensor stack ==="
 echo "    (for a clean first-light test: sudo systemctl stop hmi_bridge — optional)"
@@ -21,4 +21,4 @@ echo "      ros2 topic hz /velodyne_points      # expect ~10 Hz"
 echo "      ros2 topic echo --once /velodyne_points --field header   # frame_id: velodyne"
 echo "    Then view over wifi via foxglove_bridge, or record from the dashboard."
 echo
-ros2 launch /home/cave/ros2_ws/hesai_config/hesai_pandar40p.launch.py
+ros2 launch "$HOME/ros2_ws/hesai_config/hesai_pandar40p.launch.py"

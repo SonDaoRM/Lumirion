@@ -43,7 +43,7 @@ class HMIBridge(Node):
         self.declare_parameter('serial_port', '/dev/ttyAMA0')
         self.declare_parameter('baud_rate', 115200)
         self.declare_parameter('use_serial', True)
-        self.declare_parameter('bag_directory', '/home/cave/rosbags')
+        self.declare_parameter('bag_directory', os.path.expanduser('~/rosbags'))
 
         # Get parameters
         self.serial_port = self.get_parameter('serial_port').value

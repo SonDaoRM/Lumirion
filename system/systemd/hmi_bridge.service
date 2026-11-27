@@ -1,3 +1,5 @@
+# User= and the /home/cave paths below are from the original rig. The install step in
+# docs/INSTALL.md rewrites them for your own user when it copies this file.
 [Unit]
 Description=HMI Bridge — sensor orchestration and recording for the Pi 5 scanner
 After=network-online.target

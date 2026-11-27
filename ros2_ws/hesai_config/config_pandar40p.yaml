@@ -1,3 +1,5 @@
+# Paths below are written for a workspace at /home/cave/ros2_ws. You do not need to
+# edit them: hesai_pandar40p.launch.py swaps in your own home directory at launch.
 lidar:
   - driver:
       use_gpu: false

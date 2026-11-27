@@ -4,7 +4,7 @@
 #   - Otherwise -> bring up the field AP ("hotspot"), which also starts the captive portal DNS.
 # eth0 (lidar, 192.168.3.x, NM-unmanaged) is never touched here.
 set -u
-HOME_SSID="internet"
+HOME_SSID="internet"   # <-- change to your own Wi-Fi network name
 AP_CON="hotspot"
 log(){ echo "wifi-mode-selector: $*"; }
 
