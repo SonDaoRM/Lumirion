@@ -10,11 +10,15 @@ over Wi-Fi.
 This repository holds the whole project: the printed parts, the motor controller PCB, the parts
 list, the build guide, the Teensy firmware, and the software that runs on the Pi.
 
-![The scanner turning on its tripod](hardware/docs/images/scanner-spinning.gif)
-
-![Point cloud of a cave passage, coloured by height](hardware/docs/images/cave-scan.jpg)
-
-*A cave passage captured with the scanner, coloured by height.*
+<p align="center">
+  <img src="hardware/docs/images/scanner-spinning.gif" alt="The scanner turning on its tripod" height="290">
+  &nbsp;
+  <img src="hardware/docs/images/cave-scan.jpg" alt="Point cloud of a cave passage, coloured by height" height="290">
+</p>
+<p align="center">
+  <em>The scanner at work, and a cave passage it captured, coloured by height.</em><br>
+  <a href="hardware/docs/images/scanner-spinning.mp4">Watch the clip</a>
+</p>
 
 | I want to… | Go to |
 |---|---|
@@ -66,6 +70,8 @@ the rotating joint. Only the base plate is fixed to the tripod.
 
 ### Hardware
 
+<img src="hardware/docs/images/scanner-photo.jpg" alt="The finished scanner on its tripod" width="230" align="right">
+
 - **Mechanical.** A two-part printed head clamps the lidar on its side and holds the electronics,
   battery and motor. The motor's stator bolts into the head; its rotor bolts to the printed base
   through a thrust bearing, so the motor turns the head directly with no gearing. PETG, 15%
@@ -78,6 +84,8 @@ the rotating joint. Only the base plate is fixed to the tripod.
   second: [firmware/teensy-foc/](firmware/teensy-foc/README.md).
 - **Power.** Battery → switch → 2.5 A fuse → 12 V rail for the lidar and motor driver, with a
   12 V → 5 V converter for the Pi: [hardware/docs/WIRING.md](hardware/docs/WIRING.md).
+
+<br clear="right">
 
 ### Software
 
