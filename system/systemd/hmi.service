@@ -1,7 +1,7 @@
 # User= and the /home/cave paths below are from the original rig. The install step in
 # docs/INSTALL.md rewrites them for your own user when it copies this file.
 [Unit]
-Description=Robot HMI Flask Server
+Description=Lumirion web dashboard (Flask)
 After=network.target
 
 [Service]

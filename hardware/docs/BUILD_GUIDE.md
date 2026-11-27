@@ -41,6 +41,10 @@ A magnetic encoder on the motor reports the head angle the whole time. The softw
 lidar data and the encoder angle together, then uses the angle to rotate every point back to where
 it belongs (deskewing). The result is one clean point cloud per tripod position.
 
+![Point cloud of a cave passage, coloured by height](images/cave-scan.jpg)
+
+*A cave passage captured with the scanner, coloured by height.*
+
 ## 3. What is inside
 
 | Part | Job |

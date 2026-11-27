@@ -12,6 +12,10 @@ list, the build guide, the Teensy firmware, and the software that runs on the Pi
 
 ![The scanner turning on its tripod](hardware/docs/images/scanner-spinning.gif)
 
+![Point cloud of a cave passage, coloured by height](hardware/docs/images/cave-scan.jpg)
+
+*A cave passage captured with the scanner, coloured by height.*
+
 | I want to… | Go to |
 |---|---|
 | Understand what it is and how it works | [Build guide](hardware/docs/BUILD_GUIDE.md) ([PDF](hardware/docs/Lumirion_Build_Guide.pdf)) |

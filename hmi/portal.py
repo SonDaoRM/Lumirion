@@ -26,7 +26,7 @@ LANDING = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SLAM Rig — Connect</title>
+  <title>Lumirion — Connect</title>
   <style>
     body {{ font-family: -apple-system, system-ui, sans-serif; background:#0d1117;
            color:#e6edf3; margin:0; display:flex; min-height:100vh;
@@ -41,7 +41,7 @@ LANDING = f"""<!doctype html>
 </head>
 <body>
   <div class="card">
-    <h1>SLAM Rig Connected</h1>
+    <h1>Lumirion Connected</h1>
     <p>You're on the rig's wifi. Open the control panel to run scans and recordings.</p>
     <a class="btn" href="{HMI_URL}">Open Control Panel</a>
     <div class="hint">If the button doesn't load the dashboard, open a browser and go to<br><b>{HMI_URL}</b></div>

@@ -6,6 +6,10 @@ gimbal motor + encoder) to capture full-sphere 3D scans from a tripod.
 
 ![The scanner on its tripod](docs/images/scanner-photo.jpg)
 
+![Point cloud of a cave passage, coloured by height](docs/images/cave-scan.jpg)
+
+*A cave passage captured with the scanner, coloured by height.*
+
 > **Software is in the same repo:** see the [top-level README](../README.md) —
 > ROS2 workspace, web dashboard, deskew tooling and the Teensy firmware.
 > This folder is CAD, PCBs, the BOM, and the build guide.
