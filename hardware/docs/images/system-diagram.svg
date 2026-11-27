@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 480" width="840" height="480" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Lumirion power and data diagram</title>
+  <defs>
+    <marker id="pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <marker id="dt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="838" height="478" rx="10" fill="#ffffff" stroke="#d4d4d8"/>
+
+  <!-- power wiring -->
+  <g fill="none" stroke="#b45309" stroke-width="2.5">
+    <path d="M160 55 H200" marker-end="url(#pw)"/>
+    <path d="M300 55 H340" marker-end="url(#pw)"/>
+    <path d="M390 80 V112"/>
+    <path d="M120 112 H690"/>
+    <path d="M120 112 V140" marker-end="url(#pw)"/>
+    <path d="M400 112 V250" marker-end="url(#pw)"/>
+    <path d="M690 112 V250" marker-end="url(#pw)"/>
+    <path d="M120 190 V250" marker-end="url(#pw)"/>
+    <path d="M720 306 V370" marker-end="url(#pw)"/>
+  </g>
+  <!-- data links -->
+  <g fill="none" stroke="#1d4ed8" stroke-width="2.5">
+    <path d="M220 278 H320" marker-start="url(#dt)" marker-end="url(#dt)"/>
+    <path d="M180 306 V338 H380 V370" marker-start="url(#dt)" marker-end="url(#dt)"/>
+    <path d="M470 370 V338 H660 V306" marker-end="url(#dt)"/>
+    <path d="M620 398 H520" marker-end="url(#dt)"/>
+    <path d="M90 306 V370" stroke-dasharray="6 5" marker-start="url(#dt)" marker-end="url(#dt)"/>
+  </g>
+
+  <!-- boxes -->
+  <g stroke="#52525b" stroke-width="1.5" fill="#f4f4f5">
+    <rect x="20" y="30" width="140" height="50" rx="6"/>
+    <rect x="200" y="30" width="100" height="50" rx="6"/>
+    <rect x="340" y="30" width="100" height="50" rx="6"/>
+    <rect x="50" y="140" width="140" height="50" rx="6"/>
+    <rect x="20" y="250" width="200" height="56" rx="6"/>
+    <rect x="320" y="250" width="160" height="56" rx="6"/>
+    <rect x="620" y="250" width="140" height="56" rx="6"/>
+    <rect x="20" y="370" width="200" height="56" rx="6"/>
+    <rect x="320" y="370" width="200" height="56" rx="6"/>
+    <rect x="620" y="370" width="200" height="56" rx="6"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#18181b" text-anchor="middle">
+    <text x="90" y="52">Li-ion pack</text>
+    <text x="250" y="60">Switch</text>
+    <text x="390" y="60">2.5 A fuse</text>
+    <text x="120" y="162">DC-DC converter</text>
+    <text x="120" y="274">Raspberry Pi 5</text>
+    <text x="400" y="274">Pandar 40P lidar</text>
+    <text x="690" y="274">SimpleFOC Mini</text>
+    <text x="120" y="394">Phone or laptop</text>
+    <text x="420" y="394">Teensy 4.0</text>
+    <text x="720" y="394">4015 gimbal motor</text>
+  </g>
+  <g font-size="12" fill="#52525b" text-anchor="middle">
+    <text x="90" y="69">12 V</text>
+    <text x="120" y="179">12 V in, 5 V out</text>
+    <text x="120" y="292">NVMe SSD, cooler</text>
+    <text x="400" y="292">40 channels</text>
+    <text x="690" y="292">motor driver</text>
+    <text x="120" y="412">web dashboard</text>
+    <text x="420" y="412">on the TeensyFOC carrier</text>
+    <text x="720" y="412">with magnetic encoder</text>
+  </g>
+
+  <!-- link labels -->
+  <g font-size="12" fill="#b45309" font-weight="600">
+    <text x="540" y="104">12 V rail</text>
+    <text x="128" y="226">5 V</text>
+    <text x="728" y="342">3 phases</text>
+  </g>
+  <g font-size="12" fill="#1d4ed8" font-weight="600">
+    <text x="270" y="270" text-anchor="middle">Ethernet</text>
+    <text x="280" y="331" text-anchor="middle">USB serial</text>
+    <text x="565" y="331" text-anchor="middle">PWM x3 + enable</text>
+    <text x="570" y="391" text-anchor="middle">I2C</text>
+    <text x="50" y="343" text-anchor="middle">Wi-Fi</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#3f3f46">
+    <line x1="320" y1="456" x2="356" y2="456" stroke="#b45309" stroke-width="2.5"/>
+    <text x="364" y="460">Power</text>
+    <line x1="430" y1="456" x2="466" y2="456" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="474" y="460">Data</text>
+  </g>
+</svg>

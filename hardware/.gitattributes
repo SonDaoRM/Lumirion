@@ -1,0 +1,27 @@
+# Treat design/model files as binary — no line-ending translation, no useless diffs
+*.step   binary
+*.stp    binary
+*.stl    binary
+*.3mf    binary
+*.f3d    binary
+*.iam    binary
+*.ipt    binary
+*.sldprt binary
+*.sldasm binary
+*.zip    binary
+*.pdf    binary
+
+# KiCad files are text — keep LF so they diff cleanly across platforms
+*.kicad_pcb text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_pro text eol=lf
+*.kicad_sym text eol=lf
+*.kicad_mod text eol=lf
+*.csv       text eol=lf
+
+# Keep third-party models out of GitHub's language stats
+cad/vendor/** linguist-vendored
+
+# If model files start pushing the repo past a few hundred MB, enable Git LFS:
+#   git lfs install && git lfs track "*.step" "*.stl" "*.f3d"
+# Note: contributors then need git-lfs installed to clone usable files.

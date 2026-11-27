@@ -1,8 +1,12 @@
-# Pi5 Scanner
+# Lumirion
 
 A Raspberry Pi 5 rig that spins a Hesai Pandar 40P lidar on a rotating platform
 (driven by a Teensy-controlled motor + encoder) to build 3D scans, with a
 wifi-reachable web dashboard for control and recording. ROS2 underneath.
+
+**Building one?** Start with the [build guide](hardware/docs/BUILD_GUIDE.md). The CAD, the motor
+controller PCB and the parts list are in [hardware/](hardware/); the rest of this repo is the
+software that runs on the Pi.
 
 ## Architecture
 
@@ -50,6 +54,7 @@ after the fact with `tools/offline_deskew_pandar.py` — see `docs/DESKEW_CONTEX
 | `tools/` | Offline processing (deskew) |
 | `system/` | systemd units, netplan, sysctl, udev rules — everything the OS needs wired up |
 | `docs/` | Dependency versions, hardware setup, install steps |
+| `hardware/` | CAD, TeensyFOC carrier PCB, bill of materials, build guide (licensed separately, see below) |
 
 ## What's *not* in this repo
 
@@ -66,5 +71,11 @@ See `docs/INSTALL.md` for the full bring-up sequence on a bare Pi 5.
 
 ## License
 
-MIT — see `LICENSE`. (Third-party components under `docs/DEPENDENCIES.md` keep
-their own licenses.)
+Two licenses, split by folder:
+
+| What | License |
+|---|---|
+| Software — everything outside `hardware/` | MIT — see `LICENSE` |
+| Hardware — everything in `hardware/` (CAD, PCB, BOM, build guide) | CC BY-NC-SA 4.0 — see `hardware/LICENSE` |
+
+Third-party components under `docs/DEPENDENCIES.md` keep their own licenses.

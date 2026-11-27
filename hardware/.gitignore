@@ -1,0 +1,43 @@
+# --- KiCad ---
+# Per-user local state and regenerable caches
+*.kicad_prl
+fp-info-cache
+*-backups/
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_pro-bak
+_autosave-*
+*.000
+*.bak
+*.lck
+~*.lck
+# Netlists / reports regenerated on demand
+*.net
+*.dsn
+*.ses
+*.xml
+
+# --- CAD ---
+# Lock and recovery files
+*.f3d.lock
+~$*
+*.SLDPRT.bak
+*.SLDASM.bak
+*.dwl
+*.dwl2
+*.ipj.lock
+*.bak?
+
+# --- Slicer output ---
+# Print G-code is machine-specific; ship STLs, not gcode
+*.gcode
+*.gcode.3mf
+*.bgcode
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
