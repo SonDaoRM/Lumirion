@@ -4,7 +4,7 @@
 
 Subterranean Systems · Version 1.0 · November 2026
 
-![CAD render of the scanner: a two-part printed head holding the lidar on its side, sitting on a round base](images/cad-scanner-front.png)
+![The finished scanner on a tripod: a two-part printed head holding the lidar on its side](images/scanner-photo.jpg)
 
 > **This guide is the overview.** The build video shows every assembly step on camera, so this
 > document stays short: what the scanner is, how it works, what goes into it, and where the files
@@ -75,13 +75,12 @@ the [bom folder](../bom/README.md).
 | Item | Qty | Notes | Link |
 | --- | --- | --- | --- |
 | Hesai Pandar 40P lidar | 1 | Used market | eBay |
-| Raspberry Pi 5, 8 GB | 1 | | [Amazon](https://amzn.to/4adsvnX) |
+| Raspberry Pi 5, 8 GB kit | 1 | Kit includes the Active Cooler | [Amazon](https://link.amazon/B0i6q4A5Q) |
 | NVMe HAT for Pi 5 | 1 | | [Amazon](https://amzn.to/3QwM5Vm) |
 | NVMe SSD | 1 | Any M.2 NVMe drive works | [Amazon](https://amzn.to/4oXC9Bn) |
-| Pi 5 Active Cooler | 1 | | [Amazon](https://amzn.to/4fRHXtx) |
 | Teensy 4.0 (with pins) | 1 | | [Amazon](https://amzn.to/4fQNRLs) |
 | SimpleFOC Mini driver board | 1 | | [Amazon](https://amzn.to/4oEyt73) |
-| 4015 gimbal motor with encoder | 1 | | [Amazon](https://amzn.to/4uONi8N) |
+| 4015 gimbal motor with encoder | 1 | Confirm which encoder yours ships with | [Amazon](https://amzn.to/4uONi8N) |
 | Thrust bearing | 1 | | [Amazon](https://amzn.to/3QqKNLN) |
 | Li-ion battery pack, 12 V | 1 | | [Amazon](https://amzn.to/4uL48Fk) |
 | 12 V to 5 V DC-DC converter | 1 | USB output, powers the Pi | [Amazon](https://amzn.to/3SizzcU) |

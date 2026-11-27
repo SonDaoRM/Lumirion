@@ -4,7 +4,7 @@ Mechanical, electrical, and build documentation for **Lumirion**: a DIY terrestr
 scanner. A Raspberry Pi 5 rig turns a Hesai Pandar 40P lidar on a motorized head (Teensy-controlled
 gimbal motor + encoder) to capture full-sphere 3D scans from a tripod.
 
-![CAD render of the scanner](docs/images/cad-scanner-front.png)
+![The scanner on its tripod](docs/images/scanner-photo.jpg)
 
 > **Software is in the same repo:** see the [top-level README](../README.md) —
 > ROS2 workspace, web dashboard, deskew tooling and the Teensy firmware.

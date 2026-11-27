@@ -29,7 +29,7 @@ Spade connectors on the battery, switch and fuse runs.
 | Ref | Type | Pin 1 → n | Goes to |
 | --- | --- | --- | --- |
 | J4 | JST-XH 5 | GND, IN1, IN2, IN3, EN | SimpleFOC Mini control header |
-| J5 | JST-XH 4 | 3.3 V, GND, SCL, SDA | Motor encoder (AS5600, I2C) |
+| J5 | JST-XH 4 | 3.3 V, GND, SCL, SDA | Motor encoder (I2C; the firmware expects an AS5600) |
 | J6 | JST-XH 3 | TX1, RX1, GND | Serial1, optional UART link to the Pi |
 | J8 | JST-XH 2 | VIN, GND | 5 V input to the Teensy |
 

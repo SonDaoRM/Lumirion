@@ -59,6 +59,13 @@ Lines starting with `#` are a human-readable status line, printed twice a second
 
 These match the TeensyFOC carrier, so nothing needs changing if you use that board.
 
+## Check your encoder
+
+4015 gimbal motors are sold with different magnetic encoders. This firmware is set up for an
+**AS5600** (`MagneticSensorI2C(AS5600_I2C)` near the top of `src/main.cpp`). Confirm which
+encoder your motor ships with. If it is a different chip, change that one line to the matching
+SimpleFOC sensor class before flashing; the rest of the firmware stays the same.
+
 ## Tuning
 
 Motor and control settings are at the top of `setup()` in [src/main.cpp](src/main.cpp): supply

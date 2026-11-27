@@ -2,7 +2,9 @@
 
 Printed parts for the Lumirion head and base.
 
-![CAD view from the head-bottom side](../docs/images/cad-scanner-rear.png)
+| Head top side | Head bottom side |
+| --- | --- |
+| ![CAD view from the head-top side](../docs/images/cad-scanner-front.png) | ![CAD view from the head-bottom side](../docs/images/cad-scanner-rear.png) |
 
 ## Parts
 

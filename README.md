@@ -10,7 +10,7 @@ over Wi-Fi.
 This repository holds the whole project: the printed parts, the motor controller PCB, the parts
 list, the build guide, the Teensy firmware, and the software that runs on the Pi.
 
-![CAD render of the scanner](hardware/docs/images/cad-scanner-front.png)
+![The scanner turning on its tripod](hardware/docs/images/scanner-spinning.gif)
 
 | I want to… | Go to |
 |---|---|
@@ -194,9 +194,7 @@ Lumirion/
 4. **Assemble and wire** it, following the build video, [ASSEMBLY.md](hardware/docs/ASSEMBLY.md)
    and [WIRING.md](hardware/docs/WIRING.md).
 5. **Flash the Teensy** with the firmware in [firmware/teensy-foc/](firmware/teensy-foc/README.md).
-6. **Install the software** on the Pi with [docs/INSTALL.md](docs/INSTALL.md). A few files still
-   carry the original rig's `/home/cave/...` paths; the portability note in
-   [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) lists them.
+6. **Install the software** on the Pi with [docs/INSTALL.md](docs/INSTALL.md).
 7. **Scan.** Open `http://<pi-address>:3000`, start the motor, record, then run the deskew tool
    on the saved bag.
 

@@ -13,10 +13,9 @@ Links last checked: 2026-11-27.
 
 | Qty | Item | Notes | Link |
 | --- | --- | --- | --- |
-| 1 | Raspberry Pi 5, 8 GB | Main compute, runs ROS2 + dashboard | [buy](https://amzn.to/4adsvnX) |
+| 1 | Raspberry Pi 5, 8 GB kit | Main compute, runs ROS2 + dashboard. The kit includes the Active Cooler | [buy](https://link.amazon/B0i6q4A5Q) |
 | 1 | NVMe HAT for Pi 5 | Bag recording needs the write speed | [buy](https://amzn.to/3QwM5Vm) |
 | 1 | NVMe SSD | Any M.2 NVMe drive works; size it for how much scan data you want to hold | [buy](https://amzn.to/4oXC9Bn) |
-| 1 | Pi 5 Active Cooler | Sustained CPU load, don't skip it | [buy](https://amzn.to/4fRHXtx) |
 
 ## Sensor
 
@@ -31,7 +30,7 @@ Links last checked: 2026-11-27.
 | --- | --- | --- | --- |
 | 1 | Teensy 4.0 (with pins) | Motor control + encoder, talks serial to the Pi | [buy](https://amzn.to/4fQNRLs) |
 | 1 | SimpleFOC Mini driver board | Wired to the [TeensyFOC carrier PCB](../electronics/teensy-foc/) | [buy](https://amzn.to/4oEyt73) |
-| 1 | 4015 gimbal BLDC motor with magnetic encoder | Turns the head, direct drive | [buy](https://amzn.to/4uONi8N) |
+| 1 | 4015 gimbal BLDC motor with magnetic encoder | Turns the head, direct drive. Confirm which encoder your motor ships with; the firmware is set up for an AS5600 | [buy](https://amzn.to/4uONi8N) |
 | 1 | Thrust bearing | Carries the head on the base | [buy](https://amzn.to/3QqKNLN) |
 | 1 | TeensyFOC carrier PCB | Bare board, fab from [the gerber zip](../electronics/teensy-foc/production/TeensyFOC.zip) | JLCPCB / PCBWay |
 
