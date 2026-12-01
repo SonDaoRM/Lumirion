@@ -1,3 +1,4 @@
+https://www.youtube.com/watch?v=ViL8DdrDuQI&list=TLPQMjkxMTIwMjYIKPql6zBTKA&index=1&pp=iAQBsAgC
 # Lumirion
 
 **A DIY terrestrial laser scanner built around a Hesai Pandar 40P.**
